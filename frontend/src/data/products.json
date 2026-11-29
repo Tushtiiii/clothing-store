@@ -1,0 +1,29 @@
+// src/data/products.json
+[
+  {
+    "id": "p1",
+    "name": "Silk Satin Saree",
+    "category": "Saree",
+    "price": 12999,
+    "discount": 0.15,
+    "images": ["/src/assets/hero.png"],
+    "description": "Luxurious silk‑satin saree with traditional zari work.",
+    "specs": {"Material": "Silk", "Length": "5.5m", "Fit": "Regular"},
+    "rating": 4.6,
+    "reviews": 34,
+    "stock": 12
+  },
+  {
+    "id": "p2",
+    "name": "Embroidered Anarkali Gown",
+    "category": "Dress",
+    "price": 8999,
+    "discount": 0.25,
+    "images": ["/src/assets/hero.png"],
+    "description": "Elegant anarkali with intricate thread embroidery.",
+    "specs": {"Material": "Cotton Blend", "Length": "Floor", "Fit": "A‑line"},
+    "rating": 4.4,
+    "reviews": 58,
+    "stock": 7
+  }
+]
