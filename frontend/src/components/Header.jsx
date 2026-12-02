@@ -1,18 +1,16 @@
-import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
-import { FaUserCircle } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
+import { useContext } from 'react';
+import { AuthContext } from '../context/authState';
 
 export default function Header({ toggleSidebar }) {
+  const { user } = useContext(AuthContext);
   return (
-    <header className="flex items-center justify-between bg-white shadow px-4 py-2">
-      <button onClick={toggleSidebar} className="md:hidden text-gray-600 focus:outline-none">
-        <Bars3Icon className="h-6 w-6" />
+    <header className="merchant-topbar">
+      <button onClick={toggleSidebar} className="merchant-menu-toggle" aria-label="Toggle navigation">
+        <span aria-hidden="true">☰</span>
       </button>
-      <div className="flex-1 text-center md:text-left md:ml-4 font-semibold text-xl text-gray-800">
-        Merchant Dashboard
-      </div>
-      <div className="flex items-center space-x-2">
-        <span className="text-gray-600">John Doe</span>
-        <FaUserCircle className="h-8 w-8 text-gray-600" />
+      <div className="merchant-breadcrumb">AARANYA <span>/</span> STUDIO</div>
+      <div className="merchant-user"><div className="merchant-avatar">{(user?.name || 'A').slice(0, 1).toUpperCase()}</div><span>{user?.name || 'Studio team'}</span><Link to="/merchant/profile">Profile</Link>
       </div>
     </header>
   );

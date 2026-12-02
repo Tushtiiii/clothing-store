@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Outlet } from 'react-router-dom';
 import Sidebar from '../Sidebar';
 import Header from '../Header';
 
@@ -16,7 +17,7 @@ export default function MainLayout({ children }) {
         {/* Top navigation */}
         <Header toggleSidebar={toggleSidebar} />
         <main className="flex-1 bg-gray-100 p-4 overflow-auto">
-          {children}
+          {children || <Outlet />}
         </main>
       </div>
     </div>

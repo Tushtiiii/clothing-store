@@ -1,41 +1,68 @@
-// src/pages/Home.jsx
-import Hero from "../components/Home/Hero";
-import CategoryCard from "../components/Home/CategoryCard";
-import DiscountBanner from "../components/Home/DiscountBanner";
-import TrendingCarousel from "../components/Home/TrendingCarousel";
-import NewArrivals from "../components/Home/NewArrivals";
-import products from "../data/products.json";
+import { Link } from 'react-router-dom';
+import { useStore } from '../services/storeHooks';
+import { ProductGrid } from '../components/StoreUI';
 
-// Simple mock categories – reuse the hero image as placeholder
-const categories = [
-  { title: "Sarees", image: "/src/assets/hero.png", link: "/shop?category=saree" },
-  { title: "Lehenga", image: "/src/assets/hero.png", link: "/shop?category=lehenga" },
-  { title: "Anarkali", image: "/src/assets/hero.png", link: "/shop?category=anarkali" },
-  { title: "Accessories", image: "/src/assets/hero.png", link: "/shop?category=accessories" },
-];
+const categoryNotes = {
+  Saree: 'Heirloom drapes for unforgettable evenings.',
+  Dress: 'Modern silhouettes, made for celebrations.',
+  Accessories: 'The finishing touch to every story.',
+};
 
 export default function Home() {
-  return (
-    <div className="space-y-12">
-      <Hero />
+  const { products, categories } = useStore();
+  const featured = products.slice(0, 4);
 
-      {/* Categories */}
-      <section className="my-8">
-        <h2 className="text-2xl font-semibold text-primary mb-4 text-center">Shop by Category</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-          {categories.map((cat) => (
-            <CategoryCard key={cat.title} {...cat} />
-          ))}
+  return (
+    <>
+      <section className="home-hero">
+        <div className="hero-copy">
+          <p className="eyebrow">Dressed for your moments</p>
+          <h1>Tradition, with a little <em>twinkle.</em></h1>
+          <p>Thoughtful Indian occasionwear for the stories you’ll tell for years to come.</p>
+          <Link className="button button-dark" to="/products">Explore the collection <span aria-hidden="true">→</span></Link>
+          <div className="hero-note"><span>✦</span> Made for the moments that matter</div>
+        </div>
+        <div className="hero-art">
+          <img src={products[0]?.images?.[0]} alt="Aaranya's occasionwear collection" />
+          <div className="hero-stamp"><span>THE</span><strong>occasion<br />edit</strong><span>VOL. 01</span></div>
+          <div className="hero-caption">A little more you,<br />in every detail.</div>
         </div>
       </section>
 
-      <DiscountBanner />
+      <section className="promise-strip" aria-label="Our service promise">
+        <span>✦ Thoughtfully selected</span><span>✦ Easy, secure checkout</span><span>✦ Personal studio care</span>
+      </section>
 
-      {/* Trending – use first 8 items as demo */}
-      <TrendingCarousel products={products.slice(0, 8)} />
+      <section className="store-section">
+        <div className="section-heading">
+          <div><p className="eyebrow">Find your feeling</p><h2>Shop by collection</h2></div>
+          <Link className="text-link" to="/categories">View all collections <span>→</span></Link>
+        </div>
+        <div className="category-grid">
+          {categories.map((category, index) => {
+            const product = products.find((item) => item.category === category);
+            return (
+              <Link to={`/category/${encodeURIComponent(category)}`} className={`category-tile category-tone-${index % 3}`} key={category}>
+                <img src={product?.images?.[0]} alt="" />
+                <div><span className="eyebrow">The collection</span><h3>{category}</h3><p>{categoryNotes[category] || 'Pieces to treasure, season after season.'}</p><span className="category-arrow">Discover collection&nbsp; →</span></div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
 
-      {/* New Arrivals – also first 8 for now */}
-      <NewArrivals products={products.slice(0, 8)} />
-    </div>
+      <section className="store-section featured-section">
+        <div className="section-heading">
+          <div><p className="eyebrow">A few favourites</p><h2>Pieces to keep close</h2></div>
+          <Link className="text-link" to="/products">Shop all pieces <span>→</span></Link>
+        </div>
+        <ProductGrid products={featured} />
+      </section>
+
+      <section className="editorial-banner">
+        <div><p className="eyebrow">The Aaranya point of view</p><h2>Wear the feeling.<br /><em>Keep the memory.</em></h2><p>Considered details. Beautiful fabrics. Pieces that feel like you.</p><Link className="button button-light" to="/products">Find your occasion look</Link></div>
+        <div className="editorial-mark">A<span>✦</span></div>
+      </section>
+    </>
   );
 }

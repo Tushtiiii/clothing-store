@@ -14,7 +14,7 @@ export default function Hero() {
           Elegant Indian women’s fashion crafted with love. Discover sarees, gowns, and accessories.
         </p>
         <Link
-          to="/shop"
+          to="/products"
           className="bg-primary text-white rounded-lg px-6 py-3 font-medium hover:bg-primary/90 transition"
         >
           Shop Now

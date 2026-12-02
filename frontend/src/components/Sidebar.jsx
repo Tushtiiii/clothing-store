@@ -1,33 +1,14 @@
-import { NavLink } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { useStore } from '../services/storeHooks';
 
-const navItems = [
-  { name: 'Dashboard', to: '/' },
-  { name: 'Categories', to: '/categories' },
-  { name: 'Products', to: '/products' },
-  { name: 'Inventory', to: '/inventory' },
-  { name: 'Orders', to: '/orders' },
-  { name: 'Reviews', to: '/reviews' },
-];
+export default function Sidebar() {
+  const { cart } = useStore();
+  const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
 
-export default function Sidebar({ isOpen, toggle }) {
   return (
-    <aside
-      className={`bg-gray-800 text-white w-64 space-y-6 py-7 px-2 absolute inset-y-0 left-0 transform ${isOpen ? 'translate-x-0' : '-translate-x-full'} transition duration-200 ease-in-out md:relative md:translate-x-0`}
-    >
-      <nav>
-        {navItems.map((item) => (
-          <NavLink
-            key={item.name}
-            to={item.to}
-            className={({ isActive }) =>
-              `block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700 ${isActive ? 'bg-gray-700' : ''}`
-            }
-            onClick={toggle}
-          >
-            {item.name}
-          </NavLink>
-        ))}
-      </nav>
+    <aside className="customer-sidebar">
+      <Link to="/" className="brand-lockup"><span className="brand-mark">A</span><span>Aaranya<span className="brand-subtitle">THE OCCASION EDIT</span></span></Link>
+      <nav><Link to="/products">Shop the collection</Link><Link to="/categories">Collections</Link><Link to="/my-orders">My orders</Link><Link to="/cart">Your bag <span>{cartCount}</span></Link></nav>
     </aside>
   );
 }

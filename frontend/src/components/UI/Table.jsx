@@ -1,5 +1,3 @@
-import React from 'react';
-
 export default function Table({ columns, data }) {
   return (
     <div className="overflow-x-auto">

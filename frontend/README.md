@@ -1,16 +1,35 @@
-# React + Vite
+# Aaranya storefront
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive Indian occasionwear storefront and merchant workspace built with React, Vite, and React Router.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+From the repository root:
 
-## React Compiler
+```powershell
+npm --prefix frontend install
+npm --prefix frontend run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The UI is available at `http://localhost:5173`. Check the frontend with:
 
-## Expanding the ESLint configuration
+```powershell
+npm --prefix frontend run lint
+npm --prefix frontend run build
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Included flows
+
+- Browse, search, sort, and filter the sample collection.
+- View product details, add products to a persistent bag, and complete a demo checkout.
+- See local demo orders and submit product reviews or questions.
+- Manage sample products, collections, inventory, order statuses, reviews, inquiries, and studio profile in the merchant workspace.
+
+Catalog, cart, checkout, and merchant workspace data are stored in the browser's local storage. Checkout records an order locally and does not collect payment or send a real order to a server. Registration and sign-in call `/auth/register` and `/auth/login` on `VITE_API_URL` (defaults to `http://localhost:3000/api`); they require those API routes to be available.
+
+## Photography
+
+The sample product photography is bundled locally and used under the Unsplash License:
+
+- `public/images/saree-editorial.jpg` — Dhruv Vishwakarma, [Young woman in a traditional Indian sari](https://unsplash.com/photos/young-woman-in-a-traditional-indian-sari-Tz1MpLB9xtE).
+- `public/images/festive-gown.jpg` — Asif Gulzar, [Woman in ornate yellow and blue traditional dress](https://unsplash.com/photos/woman-in-ornate-yellow-and-blue-traditional-dress-ten0FJ1sDBc).

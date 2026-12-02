@@ -1,5 +1,3 @@
-import React from 'react';
-
 export default function Card({ title, children }) {
   return (
     <div className="bg-white rounded-lg shadow p-4">

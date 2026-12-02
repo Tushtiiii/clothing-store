@@ -1,11 +1,32 @@
-import React from 'react';
+import { Link } from 'react-router-dom';
+import { EmptyState, PageHeading } from '../components/StoreUI';
+import { useStore, formatPrice } from '../services/storeHooks';
 
 export default function Cart() {
+  const { products, cart, setCartQuantity } = useStore();
+  const items = cart.map((entry) => ({ ...entry, product: products.find((product) => product.id === entry.productId) })).filter((entry) => entry.product);
+  const subtotal = items.reduce((total, item) => total + item.product.price * (1 - (item.product.discount || 0)) * item.quantity, 0);
+
+  if (!items.length) {
+    return <section className="store-section cart-page"><PageHeading eyebrow="Your Aaranya edit" title="Your bag" /><EmptyState title="Your bag is waiting for something lovely." action={<Link className="button button-dark" to="/products">Explore the collection</Link>} /></section>;
+  }
+
   return (
-    <div className="p-4">
-      <h1 className="text-2xl font-bold">Cart Page</h1>
-      <p>This is a placeholder Cart page.</p>
-    </div>
+    <section className="store-section cart-page">
+      <PageHeading eyebrow="Your Aaranya edit" title="Your bag" description={`${items.length} thoughtfully chosen ${items.length === 1 ? 'piece' : 'pieces'}.`} />
+      <div className="cart-layout">
+        <div className="cart-items">
+          {items.map(({ product, quantity }) => (
+            <article className="cart-item" key={product.id}>
+              <Link to={`/product/${product.id}`} className="cart-item-image"><img src={product.images?.[0]} alt={product.name} /></Link>
+              <div className="cart-item-info"><p className="eyebrow">{product.category}</p><Link to={`/product/${product.id}`}><h2>{product.name}</h2></Link><p>{formatPrice(product.price * (1 - (product.discount || 0)))}</p><button className="subtle-button" onClick={() => setCartQuantity(product.id, 0)}>Remove</button></div>
+              <label className="quantity-control"><span>Qty</span><select value={quantity} onChange={(event) => setCartQuantity(product.id, Number(event.target.value))}>{Array.from({ length: Math.max(product.stock, quantity) }, (_, index) => index + 1).map((count) => <option key={count} value={count}>{count}</option>)}</select></label>
+              <strong className="cart-line-total">{formatPrice(product.price * (1 - (product.discount || 0)) * quantity)}</strong>
+            </article>
+          ))}
+        </div>
+        <aside className="order-summary"><p className="eyebrow">A little recap</p><h2>Order summary</h2><div className="summary-line"><span>Subtotal</span><strong>{formatPrice(subtotal)}</strong></div><div className="summary-line"><span>Delivery</span><strong>{subtotal >= 5000 ? 'Complimentary' : formatPrice(250)}</strong></div><p className="summary-note">{subtotal >= 5000 ? 'Your delivery is on us.' : `Spend ${formatPrice(5000 - subtotal)} more for complimentary delivery.`}</p><div className="summary-total"><span>Total</span><strong>{formatPrice(subtotal + (subtotal >= 5000 ? 0 : 250))}</strong></div><Link className="button button-dark button-wide" to="/checkout">Continue to checkout <span>→</span></Link><p className="secure-note">Secure checkout · Personal studio care</p></aside>
+      </div>
+    </section>
   );
 }
-
