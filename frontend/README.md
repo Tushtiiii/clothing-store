@@ -20,12 +20,14 @@ npm --prefix frontend run build
 
 ## Included flows
 
-- Browse, search, sort, and filter the sample collection.
+- Browse, search, sort, and filter women's clothing products fetched from FakeStoreAPI.
 - View product details, add products to a persistent bag, and complete a demo checkout.
 - See local demo orders and submit product reviews or questions.
 - Manage sample products, collections, inventory, order statuses, reviews, inquiries, and studio profile in the merchant workspace.
 
-Catalog, cart, checkout, and merchant workspace data are stored in the browser's local storage. Checkout records an order locally and does not collect payment or send a real order to a server. Registration and sign-in call `/auth/register` and `/auth/login` on `VITE_API_URL` (defaults to `http://localhost:3000/api`); they require those API routes to be available.
+Catalog products are fetched through the backend's `/api/fake-store/womens-clothing` proxy, which calls FakeStoreAPI's women's-clothing category endpoint. The upstream currently returns six products and does not provide stock or discount fields; those values are not invented. Listing pagination, sorting, category filtering, and search run against the fetched collection in the browser.
+
+Cart, checkout, and merchant workspace data are stored in the browser's local storage. Checkout records an order locally and does not collect payment or send a real order to a server. Registration and sign-in call `/auth/register` and `/auth/login` on `VITE_API_URL` (defaults to `http://localhost:3000/api`); the backend exposes these as `/api/auth/register` and `/api/auth/login` and must have a MongoDB connection configured.
 
 ## Photography
 

@@ -1,26 +1,26 @@
 // src/App.jsx
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import CustomerLayout from './components/Layout/CustomerLayout';
-import MerchantLayout from './components/Layout/MerchantLayout';
-import ProtectedRoute from './components/Route/ProtectedRoute';
-import Home from './pages/Home';
-import Products from './pages/Products';
-import Categories from './pages/Categories';
-import Details from './pages/Details';
-import Cart from './pages/Cart';
-import Checkout from './pages/Checkout';
-import MyOrders from './pages/MyOrders';
-import Login from './pages/Login';
-import Register from './pages/Register';
-import MerchantLogin from './pages/MerchantLogin';
-import MerchantDashboard from './pages/MerchantDashboard';
-import MerchantProfile from './pages/MerchantProfile';
-import MerchantCategories from './pages/MerchantCategories';
-import MerchantProducts from './pages/MerchantProducts';
-import MerchantInventory from './pages/MerchantInventory';
-import MerchantOrders from './pages/MerchantOrders';
-import MerchantReviews from './pages/MerchantReviews';
-import MerchantInquiries from './pages/MerchantInquiries';
+import CustomerLayout from './components/layout/CustomerLayout';
+import MerchantLayout from './components/layout/MerchantLayout';
+import ProtectedRoute from './components/routes/ProtectedRoute';
+import Home from './pages/customer/Home';
+import Products from './pages/customer/Products';
+import Categories from './pages/customer/Categories';
+import ProductDetails from './pages/customer/ProductDetails';
+import Cart from './pages/customer/Cart';
+import Checkout from './pages/customer/Checkout';
+import CustomerOrders from './pages/customer/Orders';
+import CustomerLogin from './pages/customer/Login';
+import Register from './pages/customer/Register';
+import MerchantLogin from './pages/merchant/Login';
+import MerchantDashboard from './pages/merchant/Dashboard';
+import MerchantProfile from './pages/merchant/Profile';
+import MerchantCategories from './pages/merchant/Categories';
+import MerchantProducts from './pages/merchant/Products';
+import MerchantInventory from './pages/merchant/Inventory';
+import MerchantOrders from './pages/merchant/Orders';
+import MerchantReviews from './pages/merchant/Reviews';
+import MerchantInquiries from './pages/merchant/Inquiries';
 import { Link } from 'react-router-dom';
 
 export default function App() {
@@ -32,11 +32,11 @@ export default function App() {
           <Route path="/products" element={<Products />} />
           <Route path="/categories" element={<Categories />} />
           <Route path="/category/:categoryId" element={<Categories />} />
-          <Route path="/product/:productId" element={<Details />} />
+          <Route path="/product/:productId" element={<ProductDetails />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/checkout" element={<Checkout />} />
-          <Route path="/my-orders" element={<MyOrders />} />
-          <Route path="/login" element={<Login />} />
+          <Route path="/my-orders" element={<CustomerOrders />} />
+          <Route path="/login" element={<CustomerLogin />} />
           <Route path="/register" element={<Register />} />
         </Route>
 

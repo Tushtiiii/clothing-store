@@ -2,6 +2,7 @@
 const express = require('express');
 const dotenv = require('dotenv');
 const cors = require('cors');
+const mongoose = require('mongoose');
 
 dotenv.config();
 
@@ -16,15 +17,32 @@ app.use(cors());
 // Real API routes – mount actual routers
 const authRouter = require('./routes/auth');
 const productRouter = require('./routes/publicProductRoutes');
+const fakeStoreRouter = require('./routes/fakeStoreRoutes');
 const orderRouter = require('./routes/orderRoutes');
 const reviewRouter = require('./routes/reviewRoutes');
 
+app.use('/api/auth', authRouter);
 app.use('/auth', authRouter);
+app.use('/api/fake-store', fakeStoreRouter);
 app.use('/products', productRouter);
 app.use('/orders', orderRouter);
 app.use('/reviews', reviewRouter);
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
+async function startServer() {
+  if (!process.env.MONGODB_URI) {
+    throw new Error('MONGODB_URI is required');
+  }
+  if (!process.env.JWT_SECRET) {
+    throw new Error('JWT_SECRET is required');
+  }
+
+  await mongoose.connect(process.env.MONGODB_URI);
+  app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+  });
+}
+
+startServer().catch((error) => {
+  console.error('Unable to start server:', error.message);
+  process.exitCode = 1;
 });

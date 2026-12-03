@@ -79,16 +79,20 @@
 
 ## 8. Environment Variables Required
 - `PORT` – server port (default `3000`).
-- `JWT_SECRET` – secret key for signing JWTs.
+- `JWT_SECRET` – secret key for signing JWTs; there is no insecure fallback.
 - `JWT_EXPIRES_IN` – token expiration (e.g., `1d`).
-- `MONGODB_URI` – connection string for MongoDB (not referenced yet but required for production).
+- `MONGODB_URI` – MongoDB connection string. The backend connects to MongoDB before accepting requests and will not start if this or `JWT_SECRET` is missing.
+
+Copy `backend/.env.example` to `backend/.env`, then set `MONGODB_URI` to your MongoDB instance and replace `JWT_SECRET` with a private random value. Customer registration and login are available at `POST /api/auth/register` and `POST /api/auth/login` (the legacy `/auth` paths remain available). Registration hashes passwords with bcrypt and creates customer records in MongoDB; login verifies the hash and returns a JWT and public user details.
+
+To create local demo accounts, run `npm run seed:demo` from `backend/` after configuring MongoDB. This creates a customer (`demo.customer@example.com` / `DemoCustomer123!`) and merchant (`demo.merchant@example.com` / `DemoMerchant123!`); existing same-role accounts are left unchanged. The script refuses to run in production unless `ALLOW_DEMO_USERS_IN_PRODUCTION=true` is explicitly set. These are development credentials; do not use them in a public deployment.
 
 ## 9. Commands to Run
 **Backend**:
 ```bash
 cd backend
 npm install
-npm start   # runs node index.js
+npm start   # connects to MongoDB, then runs node index.js
 ```
 **Frontend**:
 ```bash

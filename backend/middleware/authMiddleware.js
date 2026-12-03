@@ -1,7 +1,7 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'fallbackSecret';
+const JWT_SECRET = process.env.JWT_SECRET;
 
 /**
  * Verify JWT and attach user to request.
