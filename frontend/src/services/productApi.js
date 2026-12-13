@@ -1,5 +1,5 @@
 const API_BASE_URL = import.meta.env?.VITE_API_URL || 'http://localhost:3000/api';
-const WOMENS_CLOTHING_ENDPOINT = `${API_BASE_URL.replace(/\/+$/, '')}/fake-store/womens-clothing`;
+const WOMENS_CLOTHING_ENDPOINT = "https://fakestoreapi.com/products/category/women's%20clothing";
 let responsePromise;
 
 function numberOrNull(value) {
@@ -115,3 +115,4 @@ export async function fetchCategories() {
   return [...new Set(products.map((product) => product.category).filter(Boolean))]
     .sort((first, second) => first.localeCompare(second));
 }
+ 
