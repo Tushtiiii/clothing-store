@@ -1,7 +1,7 @@
 // src/App.jsx
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import CustomerLayout from './components/layout/CustomerLayout';
-import MerchantLayout from './components/layout/MerchantLayout';
+import CustomerLayout from './components/Layout/CustomerLayout';
+import MerchantLayout from './components/Layout/MerchantLayout';
 import ProtectedRoute from './components/routes/ProtectedRoute';
 import Home from './pages/customer/Home';
 import Products from './pages/customer/Products';
