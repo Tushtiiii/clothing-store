@@ -87,7 +87,19 @@ Copy `backend/.env.example` to `backend/.env`, then set `MONGODB_URI` to your Mo
 
 To create local demo accounts, run `npm run seed:demo` from `backend/` after configuring MongoDB. This creates a customer (`demo.customer@example.com` / `DemoCustomer123!`) and merchant (`demo.merchant@example.com` / `DemoMerchant123!`); existing same-role accounts are left unchanged. The script refuses to run in production unless `ALLOW_DEMO_USERS_IN_PRODUCTION=true` is explicitly set. These are development credentials; do not use them in a public deployment.
 
-## 9. Commands to Run
+## Deploying to Vercel
+
+Deploy the frontend and API as two Vercel projects connected to the same Git repository:
+
+1. Create a Vercel project with **Root Directory** set to `frontend`. Vercel detects Vite and runs the frontend build. The included `frontend/vercel.json` sends deep links to the SPA entry point.
+2. Create another Vercel project from the same repository with **Root Directory** set to `backend`. Vercel detects the exported Express app in `backend/index.js`.
+3. Add `MONGODB_URI` and a strong, private `JWT_SECRET` to the backend project's Vercel environment variables. Add `JWT_EXPIRES_IN` and any email or notification settings only if those features are configured. Ensure your MongoDB provider permits connections from the deployed API.
+4. Copy the backend's production URL into the frontend project's `VITE_API_URL` environment variable, followed by `/api` (for example, `https://your-api.vercel.app/api`). Redeploy the frontend after setting it, because Vite embeds this value at build time.
+5. Test registration and login on the deployed frontend. Do not use demo account credentials in a public deployment.
+
+The backend connects to MongoDB when a request arrives, which supports Vercel's serverless Express runtime and retains the existing `npm start` local workflow.
+
+## 10. Commands to Run
 **Backend**:
 ```bash
 cd backend
@@ -101,5 +113,5 @@ npm install
 npm run dev   # starts Vite dev server
 ```
 
-## 10. Next Immediate Task
+## 11. Next Immediate Task
 Implement the missing **public product controller** (`backend/controllers/publicProductController.js`) and wire it to the existing `publicProductRoutes.js`. This will make the public product catalog functional and allow the frontend to fetch real product data.
